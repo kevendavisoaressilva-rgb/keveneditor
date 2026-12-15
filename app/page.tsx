@@ -1,7 +1,8 @@
-import { getWorksWithThumbnails } from '@/lib/projects'
-import { Experience } from '@/components/experience'
+import { getSessionProfile } from "@/lib/auth"
+import { redirect } from "next/navigation"
 
-export default async function Page() {
-  const works = await getWorksWithThumbnails()
-  return <Experience works={works} />
+export default async function Home() {
+  const session = await getSessionProfile()
+  if (!session) redirect("/login")
+  redirect(session.profile.role === "admin" ? "/painel" : "/acompanhamento")
 }
